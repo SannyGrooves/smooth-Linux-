@@ -13,6 +13,8 @@ written in Rust, drawn by the compositor that Windows itself uses. No browser en
 
 <p align="center"><a href="https://discord.gg/ypYdthMUR6"><img src="docs/images/discord.webp" width="100%" alt="Join us on Discord: get help, show your desktop, talk to the people who build it"></a></p>
 
+> **On Linux:** there is a smaller version for Wayland, with a NixOS module and a session of its own. See [docs/LINUX.md](docs/LINUX.md).
+
 ## What it does
 
 **The bar** has one island per thing: apps, date and weather, memory, processor, disks, network, AI plan limits, GitHub
@@ -204,6 +206,7 @@ may be left out. For several accounts, give a list of these, or `{"accounts": [.
 | [`crates/core`](crates/core) | everything decided without asking Windows; fully unit-tested |
 | [`crates/platform`](crates/platform) | windows, sound, media, notifications, network, taskbar |
 | [`crates/shell`](crates/shell) | the program |
+| [`crates/linux`](crates/linux) | the program for [Linux](docs/LINUX.md), with [`nix`](nix) for NixOS |
 
 [docs/DESIGN.md](docs/DESIGN.md) explains how it works and why. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
 The film and the banner above are code too: see [`film`](film).

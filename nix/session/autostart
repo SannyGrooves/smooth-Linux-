@@ -1,0 +1,5 @@
+# Programs started from the bar and from D-Bus get what a login shell has.
+dbus-update-activation-environment --systemd PATH XDG_DATA_DIRS XDG_CONFIG_DIRS XDG_SESSION_ID XCURSOR_THEME XCURSOR_SIZE
+# What a session before this one left behind when it was killed.
+systemctl --user reset-failed
+systemctl --user --no-block start smooth-session.target

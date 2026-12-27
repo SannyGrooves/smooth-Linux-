@@ -1,0 +1,19 @@
+# Window frames that go with the glass of the bar.
+border.width: 1
+window.active.border.color: #3d3a52
+window.inactive.border.color: #2a2838
+window.active.title.bg.color: #1c1a26
+window.inactive.title.bg.color: #171620
+window.active.label.text.color: #f2f1f7
+window.inactive.label.text.color: #8f8c9e
+window.active.button.unpressed.image.color: #d9d7e4
+window.inactive.button.unpressed.image.color: #77748a
+window.titlebar.padding.height: 4
+menu.items.bg.color: #1c1a26
+menu.items.text.color: #f2f1f7
+menu.items.active.bg.color: #3d3a52
+menu.items.active.text.color: #ffffff
+menu.border.color: #3d3a52
+osd.bg.color: #1c1a26
+osd.border.color: #3d3a52
+osd.label.text.color: #f2f1f7

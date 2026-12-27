@@ -439,6 +439,10 @@ impl Config {
         c.repair();
         c
     }
+    /// Says what `parse` would pass over in silence.
+    pub fn check(text: &str) -> Result<(), String> {
+        toml::from_str::<Config>(text).map(drop).map_err(|e| e.to_string())
+    }
     /// Does anything need the notifications of other programs? If not, nobody reads them.
     pub fn reads_notifications(&self) -> bool {
         self.home.notifications || self.alerts.in_pill || self.alerts.codes

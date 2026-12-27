@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+  The compositor of the "Smooth" session. @smooth@ and the like are filled in by module.nix.
+  To change this for one user, copy it to ~/.config/smooth/labwc, together with the files next to it.
+-->
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>6</gap>
+    <!-- Plugin windows of a DAW come and go all the time. Starting Xwayland anew for each would show. -->
+    <xwaylandPersistence>yes</xwaylandPersistence>
+  </core>
+  <placement>
+    <policy>cascade</policy>
+  </placement>
+  <theme>
+    <cornerRadius>12</cornerRadius>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <font>
+      <name>Inter</name>
+      <size>10</size>
+    </font>
+  </theme>
+  <windowSwitcher preview="yes" outlines="yes">
+    <osd show="yes" style="thumbnail" output="cursor" />
+  </windowSwitcher>
+  <snapping>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+  <desktops number="1" />
+
+  <keyboard>
+    <!-- Let go of the Windows key without having pressed another one. -->
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="@smooth@ msg start" /></keybind>
+    <keybind key="Super_R" onRelease="yes"><action name="Execute" command="@smooth@ msg start" /></keybind>
+    <keybind key="W-s"><action name="Execute" command="@smooth@ msg start" /></keybind>
+    <keybind key="W-h"><action name="Execute" command="@smooth@ msg home" /></keybind>
+    <keybind key="W-n"><action name="Execute" command="@smooth@ msg notifications" /></keybind>
+    <keybind key="W-a"><action name="Execute" command="@smooth@ msg quick" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="@smooth@ msg show-desktop" /></keybind>
+    <keybind key="C-A-Delete"><action name="Execute" command="@smooth@ msg power" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="@swaylock@ -f" /></keybind>
+
+    <!-- These two work without the bar as well. -->
+    <keybind key="W-Return"><action name="Execute" command="@terminal@" /></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="@terminal@" /></keybind>
+    <keybind key="W-e"><action name="Execute"><command>sh -c 'exec xdg-open "$HOME"'</command></action></keybind>
+
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="A-F4"><action name="Close" /></keybind>
+    <keybind key="A-space"><action name="ShowMenu" menu="client-menu" /></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-Down"><action name="Iconify" /></keybind>
+    <keybind key="W-Left"><action name="ToggleSnapToEdge" direction="left" /></keybind>
+    <keybind key="W-Right"><action name="ToggleSnapToEdge" direction="right" /></keybind>
+    <keybind key="W-S-Left"><action name="MoveToOutput" direction="left" /></keybind>
+    <keybind key="W-S-Right"><action name="MoveToOutput" direction="right" /></keybind>
+    <keybind key="W-F11"><action name="ToggleFullscreen" /></keybind>
+
+    <keybind key="Print"><action name="Execute" command="@screenshot@" /></keybind>
+    <keybind key="W-S-s"><action name="Execute" command="@screenshot@ area" /></keybind>
+
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg volume-up" /></keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg volume-down" /></keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg mute" /></keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg mute-mic" /></keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg play" /></keybind>
+    <keybind key="XF86AudioPause" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg play" /></keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg next" /></keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg previous" /></keybind>
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg brightness-up" /></keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="@smooth@ msg brightness-down" /></keybind>
+    <!-- @extraKeybinds@ -->
+  </keyboard>
+</labwc_config>

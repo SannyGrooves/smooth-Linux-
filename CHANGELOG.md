@@ -3,6 +3,14 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## Unreleased
+
+### New
+
+- Smooth has a first version for Linux: the bar, the pill, Start, the home panel and quick settings on Wayland, with a switch for the
+  audio buffer. NixOS gets a module that adds a "Smooth" session to the sign-in screen, next to GNOME or Plasma. What it has and what
+  is missing is in [docs/LINUX.md](docs/LINUX.md). Nothing changes on Windows.
+
 ## 0.6.0
 
 ### New
