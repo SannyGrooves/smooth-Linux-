@@ -91,11 +91,12 @@ in
       with subtest("The bar comes back after a crash and the program does not notice"):
           foot = machine.succeed("pgrep -u alice -x foot").strip()
           before = machine.succeed(user + "systemctl --user show -P MainPID smooth.service").strip()
-          machine.succeed(f"kill -SEGV {before}")
-          machine.wait_until_succeeds(f"test $({user} systemctl --user show -P MainPID smooth.service) -gt 1")
+          # Not SEGV: Rust catches the first one, and when it was sent from outside the program goes on.
+          machine.succeed(f"kill -ABRT {before}")
+          machine.wait_until_fails(f"kill -0 {before}")
           machine.wait_until_succeeds(user + "smooth msg close")
           after = machine.succeed(user + "systemctl --user show -P MainPID smooth.service").strip()
-          assert before != after, "the bar was not started again"
+          assert after not in ["0", before], "the bar was not started again"
           assert foot in machine.succeed("pgrep -u alice -x foot").split(), "the program ended with the bar"
 
       with subtest("Nothing complained"):
