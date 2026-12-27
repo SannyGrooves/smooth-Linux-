@@ -21,6 +21,7 @@ compose  glass, text, small moving parts     ┘
 core     settings, dates, search, parsers, which button belongs to which window
 platform windows, keys, sound, media, network, notifications, taskbar, tray
 shell    state, views, input, and the loop that ties them together
+linux    the same for Linux, in one crate; see LINUX.md
 ```
 
 `compose` knows nothing about the shell, `platform` draws nothing, and `core` has no Windows in it.

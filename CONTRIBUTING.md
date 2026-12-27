@@ -14,6 +14,8 @@ target\fast\smooth.exe --try                   beside your taskbar, no keys take
 
 Please use `--try` while working. If you do hide the taskbar and something goes wrong, `smooth --restore` brings it back.
 
+For the Linux version see [docs/LINUX.md](docs/LINUX.md#working-on-it).
+
 ## Before you send a change
 
 ```

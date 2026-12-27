@@ -1,0 +1,25 @@
+[package]
+name = "smooth-linux"
+description = "Smooth for Linux: the bar, the pill, Start and quick settings on Wayland"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Not `smooth`: the Windows program has that name in the same workspace. The Nix package installs it as `smooth`.
+[[bin]]
+name = "smooth-linux"
+path = "src/main.rs"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+smooth-core.workspace = true
+smooth-motion.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+cosmic-text = "0.19"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+libc = "0.2"
+resvg = { version = "0.51", default-features = false }
+smithay-client-toolkit = "0.21"
+zbus = "5"
